@@ -136,6 +136,7 @@ namespace tef_banpro_app.Forms
             cboRegion.SelectedIndex = Global.ConfigurationSettings.RegionalSettings.RegionId;
             chkReportarImpuestos.Checked = Global.ConfigurationSettings.RegionalSettings.ReportarImpuestos;
             chkUsarAnularEnLugarDeDevolver.Checked = Global.ConfigurationSettings.RegionalSettings.UsarAnularEnLugarDeDevolver;
+            cboIcgTipoApp.Text = Global.ConfigurationSettings.RegionalSettings.IcgTipoFront;
             chkRegistrarTransacciones.Checked = Global.ConfigurationSettings.TransactionLogging;
             chkImpresionLocal.Checked = Global.ConfigurationSettings.LocalPrinting;
             cboPrinter.Text = Global.ConfigurationSettings.PrinterName;
@@ -206,6 +207,14 @@ namespace tef_banpro_app.Forms
 
                 #region Validaciones de parámetros
 
+                if (cboIcgTipoApp.SelectedIndex == -1)
+                {
+                    XtraMessageBox.AllowHtmlText = true;
+                    XtraMessageBox.Show("El campo <b>Tipo front (ICG)</b> es requerido.", xtraTabPageRegionalizacion.Text, MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    cboIcgTipoApp.Focus();
+                    return false;
+                }
+
                 if (Global.ConfigurationSettings.TransactionLogging)
                 {
                     if (string.IsNullOrEmpty(txtMerchantId.Text))
@@ -228,6 +237,21 @@ namespace tef_banpro_app.Forms
                 #endregion
 
                 #region Validaciones adicionales
+
+                #region Actualizar variables del regedit
+
+                if (Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frs)
+                {
+                    // Intentar leer el registro de Windows para obtener los datos necesarios para acceder a la base de datos
+                    RegistryHelper.LeerRegistroFrs();
+                }
+                else
+                {
+                    // Intentar leer el registro de Windows para obtener los datos necesarios para acceder a la base de datos
+                    RegistryHelper.LeerRegistroMgrFrt();
+                }
+
+                #endregion
 
                 // Validar existemcia de BD
                 var existeBaseDatos = DataHelper.ExisteBaseDatos();
@@ -891,6 +915,11 @@ namespace tef_banpro_app.Forms
         private void txtHeader3_EditValueChanged(object sender, EventArgs e)
         {
             Global.ConfigurationSettings.TransactionLoggingSettings.Header3 = txtHeader3.Text;
+        }
+
+        private void cboIcgTipoApp_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Global.ConfigurationSettings.RegionalSettings.IcgTipoFront = cboIcgTipoApp.Text;
         }
     }
 }

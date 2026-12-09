@@ -69,6 +69,11 @@ namespace tef_banpro_app
         public static string GeneralDatabaseName;
 
         /// <summary>
+        /// Nombre de la base de datos de FRS
+        /// </summary>
+        public static string FrsDatabaseName;
+
+        /// <summary>
         /// Identificador de la base de datos de gestion
         /// </summary>
         public static int CompanyId;
@@ -80,6 +85,15 @@ namespace tef_banpro_app
         {
             public const string MgrFrtFht = "0";
             public const string Frs = "1";
+        }
+
+        /// <summary>
+        /// Tipo de aplicación (ICG)
+        /// </summary>
+        public static class IcgTipoFront
+        {
+            public const string Frt = "FRT";
+            public const string Frs = "FRS";
         }
     }
 }

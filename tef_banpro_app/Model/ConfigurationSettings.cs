@@ -59,6 +59,9 @@ namespace tef_banpro_app.Model
 
         [XmlAttribute(AttributeName = "UsarAnularEnLugarDeDevolver")]
         public bool UsarAnularEnLugarDeDevolver { get; set; }
+
+        [XmlAttribute(AttributeName="IcgTipoFront")]
+        public string IcgTipoFront { get; set; }
     }
 
     [XmlRoot(ElementName="TransactionLoggingSettings")]

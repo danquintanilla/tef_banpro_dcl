@@ -38,8 +38,16 @@ namespace tef_banpro_app
                 // Cargar la configuración
                 Global.ConfigurationSettings = ConfigurationHelper.Load(Global.ConfigFilePath);
 
-                // Intentar leer el registro de Windows para obtener los datos necesarios para acceder a la base de datos
-                if (!RegistryHelper.LeerRegistro()) return 1;
+                if (Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frs)
+                {
+                    // Intentar leer el registro de Windows para obtener los datos necesarios para acceder a la base de datos
+                    if (!RegistryHelper.LeerRegistroFrs()) return 1;
+                }
+                else
+                {
+                    // Intentar leer el registro de Windows para obtener los datos necesarios para acceder a la base de datos
+                    if (!RegistryHelper.LeerRegistroMgrFrt()) return 1;
+                }
 
                 #endregion
 

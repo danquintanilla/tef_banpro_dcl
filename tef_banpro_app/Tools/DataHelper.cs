@@ -25,7 +25,10 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
                 }
@@ -55,7 +58,10 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 
@@ -100,7 +106,10 @@ namespace tef_banpro_app.Tools
 
                 // Separar el script por comandos GO
                 var commandStrings = Regex.Split(script, @"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase);
-                using (var connection = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var connection = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     connection.Open();
                     foreach (var commandString in commandStrings)
@@ -145,7 +154,10 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 
@@ -233,7 +245,10 @@ namespace tef_banpro_app.Tools
                 // Simplificar la fecha
                 var closingDate = new DateTime(date.Year, date.Month, date.Day, date.Hour, date.Minute, date.Second);
 
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 
@@ -278,7 +293,10 @@ namespace tef_banpro_app.Tools
 
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 
@@ -365,7 +383,10 @@ namespace tef_banpro_app.Tools
 
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 
@@ -459,7 +480,10 @@ namespace tef_banpro_app.Tools
 
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 
@@ -546,7 +570,10 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(Global.ConfigurationSettings.RegionalSettings.IcgTipoFront == Global.IcgTipoFront.Frt 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 

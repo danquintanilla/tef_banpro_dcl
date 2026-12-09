@@ -86,6 +86,8 @@
             this.textEdit7 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit6 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit4 = new DevExpress.XtraEditors.TextEdit();
+            this.cboIcgTipoApp = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.textEdit10 = new DevExpress.XtraEditors.TextEdit();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl1)).BeginInit();
             this.xtraTabControl1.SuspendLayout();
@@ -127,6 +129,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.textEdit7.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit6.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit4.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cboIcgTipoApp.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textEdit10.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -290,6 +294,8 @@
             // xtraTabPageRegionalizacion
             // 
             this.xtraTabPageRegionalizacion.AllowTouchScroll = true;
+            this.xtraTabPageRegionalizacion.Controls.Add(this.cboIcgTipoApp);
+            this.xtraTabPageRegionalizacion.Controls.Add(this.textEdit10);
             this.xtraTabPageRegionalizacion.Controls.Add(this.chkUsarAnularEnLugarDeDevolver);
             this.xtraTabPageRegionalizacion.Controls.Add(this.chkReportarImpuestos);
             this.xtraTabPageRegionalizacion.Controls.Add(this.cboRegion);
@@ -773,6 +779,31 @@
             this.textEdit4.TabIndex = 2;
             this.textEdit4.TabStop = false;
             // 
+            // cboIcgTipoApp
+            // 
+            this.cboIcgTipoApp.Location = new System.Drawing.Point(143, 99);
+            this.cboIcgTipoApp.Name = "cboIcgTipoApp";
+            this.cboIcgTipoApp.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.cboIcgTipoApp.Properties.DropDownRows = 2;
+            this.cboIcgTipoApp.Properties.Items.AddRange(new object[] {
+            "FRT",
+            "FRS"});
+            this.cboIcgTipoApp.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.cboIcgTipoApp.Size = new System.Drawing.Size(266, 20);
+            this.cboIcgTipoApp.TabIndex = 7;
+            this.cboIcgTipoApp.SelectedIndexChanged += new System.EventHandler(this.cboIcgTipoApp_SelectedIndexChanged);
+            // 
+            // textEdit10
+            // 
+            this.textEdit10.EditValue = "Tipo front (ICG)";
+            this.textEdit10.Location = new System.Drawing.Point(11, 99);
+            this.textEdit10.Name = "textEdit10";
+            this.textEdit10.Properties.ReadOnly = true;
+            this.textEdit10.Size = new System.Drawing.Size(125, 20);
+            this.textEdit10.TabIndex = 6;
+            this.textEdit10.TabStop = false;
+            // 
             // ConfigurationScreen
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -828,6 +859,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.textEdit7.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit6.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit4.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cboIcgTipoApp.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textEdit10.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -887,6 +920,8 @@
         private DevExpress.XtraGrid.Columns.GridColumn colAcquirerId;
         private DevExpress.XtraGrid.Columns.GridColumn colMerchantId;
         private DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit rspinAcquirerMerchant;
+        private DevExpress.XtraEditors.ComboBoxEdit cboIcgTipoApp;
+        private DevExpress.XtraEditors.TextEdit textEdit10;
     }
 }
 

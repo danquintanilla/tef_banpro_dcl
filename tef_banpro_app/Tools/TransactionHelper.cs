@@ -56,7 +56,10 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(icgTipoApp == Global.IcgTipoApp.MgrFrtFht 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                        ))
                 {
                     con.Open();
 
@@ -121,7 +124,7 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionString()))
+                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionStringFrt()))
                 {
                     con.Open();
 
