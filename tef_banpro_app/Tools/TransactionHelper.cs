@@ -124,7 +124,10 @@ namespace tef_banpro_app.Tools
         {
             try
             {
-                using (var con = new SqlConnection(ConnectionTools.GetSqlConnectionStringFrt()))
+                using (var con = new SqlConnection(icgTipoApp == Global.IcgTipoApp.MgrFrtFht 
+                           ? ConnectionTools.GetSqlConnectionStringFrt() 
+                           : ConnectionTools.GetSqlConnectionStringFrs()
+                       ))
                 {
                     con.Open();
 

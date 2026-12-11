@@ -140,6 +140,8 @@ namespace tef_banpro_app.Forms
             chkRegistrarTransacciones.Checked = Global.ConfigurationSettings.TransactionLogging;
             chkImpresionLocal.Checked = Global.ConfigurationSettings.LocalPrinting;
             cboPrinter.Text = Global.ConfigurationSettings.PrinterName;
+            chkLoteImprimirTransacciones.Checked = Global.ConfigurationSettings.BatchInquiryPrintTransactions;
+            chkCierreImprimirTransacciones.Checked = Global.ConfigurationSettings.BatchClosingPrintTransactions;
             txtMerchantId.Text = Global.ConfigurationSettings.TransactionLoggingSettings.MerchantId;
             txtTerminalId.Text = Global.ConfigurationSettings.TransactionLoggingSettings.TerminalId;
             txtHeader1.Text = Global.ConfigurationSettings.TransactionLoggingSettings.Header1;
@@ -920,6 +922,16 @@ namespace tef_banpro_app.Forms
         private void cboIcgTipoApp_SelectedIndexChanged(object sender, EventArgs e)
         {
             Global.ConfigurationSettings.RegionalSettings.IcgTipoFront = cboIcgTipoApp.Text;
+        }
+
+        private void chkLoteImprimirTransacciones_CheckedChanged(object sender, EventArgs e)
+        {
+            Global.ConfigurationSettings.BatchInquiryPrintTransactions = chkLoteImprimirTransacciones.Checked;
+        }
+
+        private void chkCierreImprimirTransacciones_CheckedChanged(object sender, EventArgs e)
+        {
+            Global.ConfigurationSettings.BatchClosingPrintTransactions = chkCierreImprimirTransacciones.Checked;
         }
     }
 }

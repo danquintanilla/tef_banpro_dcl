@@ -221,19 +221,23 @@ namespace tef_banpro_app.Tools
 
                 #endregion
 
-                #region Detalle
-
-                Separador();
-
-                foreach (var transaccion in transacciones)
+                if ((!cierre && Global.ConfigurationSettings.BatchInquiryPrintTransactions) 
+                    || (cierre && Global.ConfigurationSettings.BatchClosingPrintTransactions))
                 {
-                    var monto = Convert.ToDouble(transaccion.Amount) / 100;
-                    Enviar($"{transaccion.TransactionType} {transaccion.MaskedPan.Right(6)} {transaccion.CurrencySymbol} {monto:N2}");
+                    #region Detalle
+
+                    Separador();
+
+                    foreach (var transaccion in transacciones)
+                    {
+                        var monto = Convert.ToDouble(transaccion.Amount) / 100;
+                        Enviar($"{transaccion.TransactionType} {transaccion.MaskedPan.Right(6)} {transaccion.CurrencySymbol} {monto:N2}");
+                    }
+
+                    Separador();
+
+                    #endregion
                 }
-
-                Separador();
-
-                #endregion
 
                 #region Pie de página
 

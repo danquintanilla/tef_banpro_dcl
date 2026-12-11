@@ -45,6 +45,8 @@
             this.spinTimeout = new DevExpress.XtraEditors.SpinEdit();
             this.txtIp = new DevExpress.XtraEditors.TextEdit();
             this.xtraTabPageRegionalizacion = new DevExpress.XtraTab.XtraTabPage();
+            this.cboIcgTipoApp = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.textEdit10 = new DevExpress.XtraEditors.TextEdit();
             this.chkUsarAnularEnLugarDeDevolver = new DevExpress.XtraEditors.CheckEdit();
             this.chkReportarImpuestos = new DevExpress.XtraEditors.CheckEdit();
             this.cboRegion = new DevExpress.XtraEditors.ComboBoxEdit();
@@ -86,8 +88,8 @@
             this.textEdit7 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit6 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit4 = new DevExpress.XtraEditors.TextEdit();
-            this.cboIcgTipoApp = new DevExpress.XtraEditors.ComboBoxEdit();
-            this.textEdit10 = new DevExpress.XtraEditors.TextEdit();
+            this.chkLoteImprimirTransacciones = new DevExpress.XtraEditors.CheckEdit();
+            this.chkCierreImprimirTransacciones = new DevExpress.XtraEditors.CheckEdit();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabControl1)).BeginInit();
             this.xtraTabControl1.SuspendLayout();
@@ -99,6 +101,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.spinTimeout.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtIp.Properties)).BeginInit();
             this.xtraTabPageRegionalizacion.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cboIcgTipoApp.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textEdit10.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkUsarAnularEnLugarDeDevolver.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkReportarImpuestos.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboRegion.Properties)).BeginInit();
@@ -129,8 +133,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.textEdit7.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit6.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit4.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cboIcgTipoApp.Properties)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit10.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkLoteImprimirTransacciones.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkCierreImprimirTransacciones.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -304,6 +308,31 @@
             this.xtraTabPageRegionalizacion.Name = "xtraTabPageRegionalizacion";
             this.xtraTabPageRegionalizacion.Size = new System.Drawing.Size(844, 233);
             this.xtraTabPageRegionalizacion.Text = "Regionalización";
+            // 
+            // cboIcgTipoApp
+            // 
+            this.cboIcgTipoApp.Location = new System.Drawing.Point(143, 99);
+            this.cboIcgTipoApp.Name = "cboIcgTipoApp";
+            this.cboIcgTipoApp.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.cboIcgTipoApp.Properties.DropDownRows = 2;
+            this.cboIcgTipoApp.Properties.Items.AddRange(new object[] {
+            "FRT",
+            "FRS"});
+            this.cboIcgTipoApp.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.cboIcgTipoApp.Size = new System.Drawing.Size(266, 20);
+            this.cboIcgTipoApp.TabIndex = 7;
+            this.cboIcgTipoApp.SelectedIndexChanged += new System.EventHandler(this.cboIcgTipoApp_SelectedIndexChanged);
+            // 
+            // textEdit10
+            // 
+            this.textEdit10.EditValue = "Tipo front (ICG)";
+            this.textEdit10.Location = new System.Drawing.Point(11, 99);
+            this.textEdit10.Name = "textEdit10";
+            this.textEdit10.Properties.ReadOnly = true;
+            this.textEdit10.Size = new System.Drawing.Size(125, 20);
+            this.textEdit10.TabIndex = 6;
+            this.textEdit10.TabStop = false;
             // 
             // chkUsarAnularEnLugarDeDevolver
             // 
@@ -609,6 +638,8 @@
             // xtraTabPageMiscelaneos
             // 
             this.xtraTabPageMiscelaneos.AllowTouchScroll = true;
+            this.xtraTabPageMiscelaneos.Controls.Add(this.chkCierreImprimirTransacciones);
+            this.xtraTabPageMiscelaneos.Controls.Add(this.chkLoteImprimirTransacciones);
             this.xtraTabPageMiscelaneos.Controls.Add(this.cboPrinter);
             this.xtraTabPageMiscelaneos.Controls.Add(this.chkImpresionLocal);
             this.xtraTabPageMiscelaneos.Controls.Add(this.chkRegistrarTransacciones);
@@ -779,30 +810,23 @@
             this.textEdit4.TabIndex = 2;
             this.textEdit4.TabStop = false;
             // 
-            // cboIcgTipoApp
+            // chkLoteImprimirTransacciones
             // 
-            this.cboIcgTipoApp.Location = new System.Drawing.Point(143, 99);
-            this.cboIcgTipoApp.Name = "cboIcgTipoApp";
-            this.cboIcgTipoApp.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
-            this.cboIcgTipoApp.Properties.DropDownRows = 2;
-            this.cboIcgTipoApp.Properties.Items.AddRange(new object[] {
-            "FRT",
-            "FRS"});
-            this.cboIcgTipoApp.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
-            this.cboIcgTipoApp.Size = new System.Drawing.Size(266, 20);
-            this.cboIcgTipoApp.TabIndex = 7;
-            this.cboIcgTipoApp.SelectedIndexChanged += new System.EventHandler(this.cboIcgTipoApp_SelectedIndexChanged);
+            this.chkLoteImprimirTransacciones.Location = new System.Drawing.Point(11, 125);
+            this.chkLoteImprimirTransacciones.Name = "chkLoteImprimirTransacciones";
+            this.chkLoteImprimirTransacciones.Properties.Caption = "Incluir transacciones en consulta de lote";
+            this.chkLoteImprimirTransacciones.Size = new System.Drawing.Size(296, 20);
+            this.chkLoteImprimirTransacciones.TabIndex = 5;
+            this.chkLoteImprimirTransacciones.CheckedChanged += new System.EventHandler(this.chkLoteImprimirTransacciones_CheckedChanged);
             // 
-            // textEdit10
+            // chkCierreImprimirTransacciones
             // 
-            this.textEdit10.EditValue = "Tipo front (ICG)";
-            this.textEdit10.Location = new System.Drawing.Point(11, 99);
-            this.textEdit10.Name = "textEdit10";
-            this.textEdit10.Properties.ReadOnly = true;
-            this.textEdit10.Size = new System.Drawing.Size(125, 20);
-            this.textEdit10.TabIndex = 6;
-            this.textEdit10.TabStop = false;
+            this.chkCierreImprimirTransacciones.Location = new System.Drawing.Point(11, 151);
+            this.chkCierreImprimirTransacciones.Name = "chkCierreImprimirTransacciones";
+            this.chkCierreImprimirTransacciones.Properties.Caption = "Incluir transacciones en cierre de lote";
+            this.chkCierreImprimirTransacciones.Size = new System.Drawing.Size(296, 20);
+            this.chkCierreImprimirTransacciones.TabIndex = 6;
+            this.chkCierreImprimirTransacciones.CheckedChanged += new System.EventHandler(this.chkCierreImprimirTransacciones_CheckedChanged);
             // 
             // ConfigurationScreen
             // 
@@ -829,6 +853,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.spinTimeout.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtIp.Properties)).EndInit();
             this.xtraTabPageRegionalizacion.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.cboIcgTipoApp.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textEdit10.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkUsarAnularEnLugarDeDevolver.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chkReportarImpuestos.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboRegion.Properties)).EndInit();
@@ -859,8 +885,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.textEdit7.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit6.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textEdit4.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cboIcgTipoApp.Properties)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textEdit10.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkLoteImprimirTransacciones.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chkCierreImprimirTransacciones.Properties)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -922,6 +948,8 @@
         private DevExpress.XtraEditors.Repository.RepositoryItemSpinEdit rspinAcquirerMerchant;
         private DevExpress.XtraEditors.ComboBoxEdit cboIcgTipoApp;
         private DevExpress.XtraEditors.TextEdit textEdit10;
+        private DevExpress.XtraEditors.CheckEdit chkLoteImprimirTransacciones;
+        private DevExpress.XtraEditors.CheckEdit chkCierreImprimirTransacciones;
     }
 }
 

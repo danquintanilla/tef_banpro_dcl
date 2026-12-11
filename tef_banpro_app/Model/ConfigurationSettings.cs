@@ -104,6 +104,12 @@ namespace tef_banpro_app.Model
         [XmlAttribute(AttributeName = "LocalPrinting")]
         public bool LocalPrinting { get; set; }
 
+        [XmlAttribute(AttributeName = "BatchInquiryPrintTransactions")]
+        public bool BatchInquiryPrintTransactions { get; set; }
+
+        [XmlAttribute(AttributeName = "BatchClosingPrintTransactions")]
+        public bool BatchClosingPrintTransactions { get; set; }
+
         [XmlAttribute(AttributeName = "PrinterName")]
         public string PrinterName { get; set; }
 
