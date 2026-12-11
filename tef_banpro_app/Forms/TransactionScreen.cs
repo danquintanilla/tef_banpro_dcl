@@ -1003,7 +1003,6 @@ namespace tef_banpro_app.Forms
                             if (venta != null)
                             {
                                 // Actualizar el STAN de la transaccióm original con el de la anulación para imprimir
-                                venta.TransactionType = dclTransaction.SystemTraceNumber;
                                 venta.SystemTraceNumber = dclTransaction.SystemTraceNumber;
 
                                 // Imprimir la copia del comercio

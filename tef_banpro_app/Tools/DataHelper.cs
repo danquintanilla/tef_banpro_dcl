@@ -450,7 +450,8 @@ namespace tef_banpro_app.Tools
                                     Amount = reader.GetSafeString("Amount",""),
                                     TaxAmount = reader.GetSafeString("TaxAmount",""),
                                     MaskedPan = reader.GetSafeString("MaskedPan",""),
-                                    CardHolderName = reader.GetSafeString("CardHolderName","")
+                                    CardHolderName = reader.GetSafeString("CardHolderName",""),
+                                    Closed = (bool)reader.GetSafeBool("Closed")
                                 };
 
                                 // Agregar a la lista
@@ -541,7 +542,8 @@ namespace tef_banpro_app.Tools
                                     Amount = reader.GetSafeString("Amount",""),
                                     TaxAmount = reader.GetSafeString("TaxAmount",""),
                                     MaskedPan = reader.GetSafeString("MaskedPan",""),
-                                    CardHolderName = reader.GetSafeString("CardHolderName","")
+                                    CardHolderName = reader.GetSafeString("CardHolderName",""),
+                                    Closed = (bool)reader.GetSafeBool("Closed")
                                 };
 
                                 // Agregar a la lista
